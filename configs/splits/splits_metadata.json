@@ -1,0 +1,48 @@
+{
+  "random_seed": 42,
+  "total_labeled_samples": 3799,
+  "split_ratios": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "split_counts": {
+    "train": 2659,
+    "val": 570,
+    "test": 570
+  },
+  "disjointness_verified": true,
+  "stratification_method": "0=empty_mask; 1-4=positive_tile_landslide_pixel_quartiles",
+  "positive_quartile_pixel_edges": [
+    1.0,
+    98.0,
+    335.0,
+    846.0,
+    7788.0
+  ],
+  "strata_counts_per_split": {
+    "train": {
+      "0": 1097,
+      "1": 391,
+      "2": 390,
+      "3": 391,
+      "4": 390
+    },
+    "val": {
+      "0": 235,
+      "1": 84,
+      "2": 84,
+      "3": 83,
+      "4": 84
+    },
+    "test": {
+      "0": 236,
+      "1": 84,
+      "2": 83,
+      "3": 84,
+      "4": 83
+    }
+  },
+  "geographic_independence_status": "unavailable",
+  "geographic_limitation_note": "Task 10 audit confirmed HDF5 files contain no CRS, coordinates, bounds, or region IDs. Therefore, splits are stratified random rather than geographically grouped, and spatial autocorrelation between nearby tiles cannot be ruled out."
+}

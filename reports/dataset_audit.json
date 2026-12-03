@@ -1,0 +1,209 @@
+{
+  "hdf5_metadata_audit": {
+    "geo_metadata_found": false,
+    "samples_inspected": [
+      {
+        "split": "TrainData_img",
+        "file": "image_1.h5",
+        "keys": [
+          "img"
+        ],
+        "file_attrs": {},
+        "dataset_attrs": {
+          "img": {}
+        }
+      },
+      {
+        "split": "TrainData_mask",
+        "file": "mask_1.h5",
+        "keys": [
+          "mask"
+        ],
+        "file_attrs": {},
+        "dataset_attrs": {
+          "mask": {}
+        }
+      },
+      {
+        "split": "ValidData_img",
+        "file": "image_1.h5",
+        "keys": [
+          "img"
+        ],
+        "file_attrs": {},
+        "dataset_attrs": {
+          "img": {}
+        }
+      },
+      {
+        "split": "TestData_img",
+        "file": "image_1.h5",
+        "keys": [
+          "img"
+        ],
+        "file_attrs": {},
+        "dataset_attrs": {
+          "img": {}
+        }
+      }
+    ]
+  },
+  "train_pairing_audit": {
+    "total_img_files": 3799,
+    "total_mask_files": 3799,
+    "paired_count": 3799,
+    "missing_masks_for_ids": [],
+    "missing_images_for_ids": [],
+    "unexpected_img_filenames": [],
+    "unexpected_mask_filenames": []
+  },
+  "train_integrity_and_channels": {
+    "corrupt_pairs": [],
+    "img_dtypes": [
+      "float64"
+    ],
+    "mask_dtypes": [
+      "uint8"
+    ],
+    "invalid_mask_value_files": [],
+    "channel_summary": [
+      {
+        "index": 0,
+        "name": "B01 (Coastal Aerosol)",
+        "min": 0.0,
+        "max": 3.10574,
+        "mean": 0.925704,
+        "std": 0.140988
+      },
+      {
+        "index": 1,
+        "name": "B02 (Blue)",
+        "min": 0.0,
+        "max": 19.761549,
+        "mean": 0.922701,
+        "std": 0.220698
+      },
+      {
+        "index": 2,
+        "name": "B03 (Green)",
+        "min": 0.0,
+        "max": 31.55183,
+        "mean": 0.954109,
+        "std": 0.318425
+      },
+      {
+        "index": 3,
+        "name": "B04 (Red)",
+        "min": 0.0,
+        "max": 33.16015,
+        "mean": 0.959639,
+        "std": 0.572375
+      },
+      {
+        "index": 4,
+        "name": "B05 (Red Edge 1)",
+        "min": 0.0,
+        "max": 9.972776,
+        "mean": 1.02279,
+        "std": 0.460096
+      },
+      {
+        "index": 5,
+        "name": "B06 (Red Edge 2)",
+        "min": 0.0,
+        "max": 4.14412,
+        "mean": 1.042612,
+        "std": 0.446514
+      },
+      {
+        "index": 6,
+        "name": "B07 (Red Edge 3)",
+        "min": 0.0,
+        "max": 3.692531,
+        "mean": 1.035844,
+        "std": 0.465075
+      },
+      {
+        "index": 7,
+        "name": "B08 (NIR)",
+        "min": 0.0,
+        "max": 8.312891,
+        "mean": 1.046756,
+        "std": 0.494845
+      },
+      {
+        "index": 8,
+        "name": "B08A (Narrow NIR)",
+        "min": 0.0,
+        "max": 3.548563,
+        "mean": 1.169941,
+        "std": 0.513311
+      },
+      {
+        "index": 9,
+        "name": "B09 (Water Vapour)",
+        "min": 0.0,
+        "max": 21.441501,
+        "mean": 1.173598,
+        "std": 0.683558
+      },
+      {
+        "index": 10,
+        "name": "B11 (SWIR 1)",
+        "min": 0.0,
+        "max": 5.786442,
+        "mean": 1.049497,
+        "std": 0.532293
+      },
+      {
+        "index": 11,
+        "name": "B12 (SWIR 2)",
+        "min": 0.0,
+        "max": 19.661323,
+        "mean": 1.037032,
+        "std": 0.6628
+      },
+      {
+        "index": 12,
+        "name": "DEM (Elevation)",
+        "min": 0.0,
+        "max": 4.040945,
+        "mean": 1.251108,
+        "std": 0.678369
+      },
+      {
+        "index": 13,
+        "name": "Slope (Steepness)",
+        "min": 0.0,
+        "max": 5.121427,
+        "mean": 1.649543,
+        "std": 1.072711
+      }
+    ]
+  },
+  "valid_data_audit": {
+    "file_count": 245,
+    "dtypes": [
+      "float64"
+    ],
+    "corrupt_files": [],
+    "shape_errors": [],
+    "nan_files": [],
+    "inf_files": []
+  },
+  "test_data_audit": {
+    "file_count": 800,
+    "dtypes": [
+      "float64"
+    ],
+    "corrupt_files": [],
+    "shape_errors": [],
+    "nan_files": [],
+    "inf_files": []
+  },
+  "duplicate_analysis": {
+    "total_unique_hashes": 4844,
+    "duplicate_group_count": 0,
+    "duplicate_groups": []
+  }
+}
