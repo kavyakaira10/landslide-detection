@@ -3,22 +3,7 @@ import glob
 import h5py
 import numpy as np
 
-CHANNEL_NAMES = [
-    "B01 (Coastal Aerosol)",
-    "B02 (Blue)",
-    "B03 (Green)",
-    "B04 (Red)",
-    "B05 (Red Edge 1)",
-    "B06 (Red Edge 2)",
-    "B07 (Red Edge 3)",
-    "B08 (Near Infrared - NIR)",
-    "B08A (Narrow NIR)",
-    "B09 (Water Vapour)",
-    "B11 (SWIR 1)",
-    "B12 (SWIR 2)",
-    "DEM (Elevation in meters)",
-    "Slope (Steepness in degrees)"
-]
+CHANNEL_NAMES = ['B01 (Coastal Aerosol)', 'B02 (Blue)', 'B03 (Green)', 'B04 (Red)', 'B05 (Red Edge 1)', 'B06 (Red Edge 2)', 'B07 (Red Edge 3)', 'B08 (NIR)', 'B09 (Water Vapour)', 'B10 (Cirrus)', 'B11 (SWIR 1)', 'B12 (SWIR 2)', 'Slope (Steepness)', 'DEM (Elevation)']
 
 def inspect_single_pair(img_path, mask_path):
     print("=" * 70)
@@ -52,7 +37,7 @@ def inspect_single_pair(img_path, mask_path):
     print("-" * 70)
 
 
-def scan_dataset(base_dir="Data"):
+def scan_dataset(base_dir="data"):
     print("\n" + "=" * 70)
     print("STEP 2: DATASET-WIDE HEALTH SCAN")
     print("=" * 70)
@@ -107,8 +92,8 @@ def scan_dataset(base_dir="Data"):
                 inf_count += 1
                 
             # Track terrain extremes
-            dem_ch = arr[:, :, 12]
-            slope_ch = arr[:, :, 13]
+            dem_ch = arr[:, :, 13]
+            slope_ch = arr[:, :, 12]
             if dem_ch.min() < global_dem_min: global_dem_min = float(dem_ch.min())
             if dem_ch.max() > global_dem_max: global_dem_max = float(dem_ch.max())
             if slope_ch.min() < global_slope_min: global_slope_min = float(slope_ch.min())
@@ -127,8 +112,8 @@ def scan_dataset(base_dir="Data"):
     print(f"  - Shape Mismatches    : {shape_mismatches} (Expected: 0)")
     print(f"  - Files with NaNs     : {nan_count} (Expected: 0)")
     print(f"  - Files with Infs     : {inf_count} (Expected: 0)")
-    print(f"  - Global DEM Range    : {global_dem_min:.1f} m to {global_dem_max:.1f} m")
-    print(f"  - Global Slope Range  : {global_slope_min:.1f}° to {global_slope_max:.1f}°")
+    print(f"  - Global DEM Range    : {global_dem_min:.1f} to {global_dem_max:.1f}")
+    print(f"  - Global Slope Range  : {global_slope_min:.1f} to {global_slope_max:.1f}")
     print("-" * 70)
     
     # Quick check on Valid and Test dimensions
@@ -146,7 +131,7 @@ def scan_dataset(base_dir="Data"):
     print("=" * 70)
 
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA_DIR = os.path.join(PROJECT_ROOT, "Data")
+DATA_DIR = os.path.join(PROJECT_ROOT, "data")
 
 if __name__ == "__main__":
     sample_img = os.path.join(DATA_DIR, "TrainData", "img", "image_1.h5")

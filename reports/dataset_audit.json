@@ -133,7 +133,7 @@
       },
       {
         "index": 8,
-        "name": "B08A (Narrow NIR)",
+        "name": "B09 (Water Vapour)",
         "min": 0.0,
         "max": 3.548563,
         "mean": 1.169941,
@@ -141,7 +141,7 @@
       },
       {
         "index": 9,
-        "name": "B09 (Water Vapour)",
+        "name": "B10 (Cirrus)",
         "min": 0.0,
         "max": 21.441501,
         "mean": 1.173598,
@@ -165,7 +165,7 @@
       },
       {
         "index": 12,
-        "name": "DEM (Elevation)",
+        "name": "Slope (Steepness)",
         "min": 0.0,
         "max": 4.040945,
         "mean": 1.251108,
@@ -173,7 +173,7 @@
       },
       {
         "index": 13,
-        "name": "Slope (Steepness)",
+        "name": "DEM (Elevation)",
         "min": 0.0,
         "max": 5.121427,
         "mean": 1.649543,

@@ -9,25 +9,10 @@ import h5py
 import numpy as np
 
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA_DIR = os.path.join(PROJECT_ROOT, "Data")
+DATA_DIR = os.path.join(PROJECT_ROOT, "data")
 REPORT_PATH = os.path.join(PROJECT_ROOT, "reports", "dataset_audit.json")
 
-CHANNEL_NAMES = [
-    "B01 (Coastal Aerosol)",
-    "B02 (Blue)",
-    "B03 (Green)",
-    "B04 (Red)",
-    "B05 (Red Edge 1)",
-    "B06 (Red Edge 2)",
-    "B07 (Red Edge 3)",
-    "B08 (NIR)",
-    "B08A (Narrow NIR)",
-    "B09 (Water Vapour)",
-    "B11 (SWIR 1)",
-    "B12 (SWIR 2)",
-    "DEM (Elevation)",
-    "Slope (Steepness)",
-]
+CHANNEL_NAMES = ['B01 (Coastal Aerosol)', 'B02 (Blue)', 'B03 (Green)', 'B04 (Red)', 'B05 (Red Edge 1)', 'B06 (Red Edge 2)', 'B07 (Red Edge 3)', 'B08 (NIR)', 'B09 (Water Vapour)', 'B10 (Cirrus)', 'B11 (SWIR 1)', 'B12 (SWIR 2)', 'Slope (Steepness)', 'DEM (Elevation)']
 
 
 def extract_id(filename, prefix):

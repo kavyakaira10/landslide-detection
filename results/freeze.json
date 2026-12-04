@@ -1,0 +1,128 @@
+{
+  "runs": [
+    {
+      "epochs": 30,
+      "workers": 2,
+      "batch_size": 8,
+      "seed": 42,
+      "lr": 0.001,
+      "optimizer": "Adam",
+      "amp": "float16",
+      "torch": "2.15.0+cu132",
+      "cuda": "13.2",
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "control": "shared architecture and initial state",
+      "losses": {
+        "bce": "unweighted",
+        "bce_dice": "0.5 BCE + 0.5 soft Dice, eps 1e-6",
+        "focal": "foreground alpha 0.25, gamma 2"
+      },
+      "data_sha256": {
+        "configs\\splits\\test.txt": "5337cb137fb4021a81b318b84f689e8dec267e5a7969caae2bb8acb20d199402",
+        "configs\\splits\\train.txt": "b0c758ab1d91098d7bb0ee5dd1cafa24798ff98627c9a5aa8da120843337dee3",
+        "configs\\splits\\val.txt": "23f148c76efd27bd4028ffe8c849a38505cc9c7e7cbd045f25c3cf56a2d0d84d",
+        "configs\\normalization_stats.json": "928bd59650f6dd1d5a18ea15f08367090e94047e16d1fd111527cc2b7e82e183"
+      },
+      "variant": "bce",
+      "best_epoch": 30,
+      "threshold": 0.4,
+      "training_seconds": 767.8485879,
+      "inference_ms": 27.645365000007587,
+      "parameters": 7769153,
+      "checkpoint_sha256": "c1bc4505c4d32188c9f15a186daee6252c01fb9c231ec70b9dc36aa0c8ce4fe3"
+    },
+    {
+      "epochs": 30,
+      "workers": 2,
+      "batch_size": 8,
+      "seed": 42,
+      "lr": 0.001,
+      "optimizer": "Adam",
+      "amp": "float16",
+      "torch": "2.15.0+cu132",
+      "cuda": "13.2",
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "control": "shared architecture and initial state",
+      "losses": {
+        "bce": "unweighted",
+        "bce_dice": "0.5 BCE + 0.5 soft Dice, eps 1e-6",
+        "focal": "foreground alpha 0.25, gamma 2"
+      },
+      "data_sha256": {
+        "configs\\splits\\test.txt": "5337cb137fb4021a81b318b84f689e8dec267e5a7969caae2bb8acb20d199402",
+        "configs\\splits\\train.txt": "b0c758ab1d91098d7bb0ee5dd1cafa24798ff98627c9a5aa8da120843337dee3",
+        "configs\\splits\\val.txt": "23f148c76efd27bd4028ffe8c849a38505cc9c7e7cbd045f25c3cf56a2d0d84d",
+        "configs\\normalization_stats.json": "928bd59650f6dd1d5a18ea15f08367090e94047e16d1fd111527cc2b7e82e183"
+      },
+      "variant": "bce_dice",
+      "best_epoch": 27,
+      "threshold": 0.5,
+      "training_seconds": 888.9321904999997,
+      "inference_ms": 31.735680000019784,
+      "parameters": 7769153,
+      "checkpoint_sha256": "c3348dc9ebf7936d228fd9bc3223ad7c90ca74723f37937d45c2e29200740658"
+    },
+    {
+      "epochs": 30,
+      "workers": 2,
+      "batch_size": 8,
+      "seed": 42,
+      "lr": 0.001,
+      "optimizer": "Adam",
+      "amp": "float16",
+      "torch": "2.15.0+cu132",
+      "cuda": "13.2",
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "control": "shared architecture and initial state",
+      "losses": {
+        "bce": "unweighted",
+        "bce_dice": "0.5 BCE + 0.5 soft Dice, eps 1e-6",
+        "focal": "foreground alpha 0.25, gamma 2"
+      },
+      "data_sha256": {
+        "configs\\splits\\test.txt": "5337cb137fb4021a81b318b84f689e8dec267e5a7969caae2bb8acb20d199402",
+        "configs\\splits\\train.txt": "b0c758ab1d91098d7bb0ee5dd1cafa24798ff98627c9a5aa8da120843337dee3",
+        "configs\\splits\\val.txt": "23f148c76efd27bd4028ffe8c849a38505cc9c7e7cbd045f25c3cf56a2d0d84d",
+        "configs\\normalization_stats.json": "928bd59650f6dd1d5a18ea15f08367090e94047e16d1fd111527cc2b7e82e183"
+      },
+      "variant": "focal",
+      "best_epoch": 21,
+      "threshold": 0.35,
+      "training_seconds": 571.5114415999997,
+      "inference_ms": 9.429998000014166,
+      "parameters": 7769153,
+      "checkpoint_sha256": "58f66ff38ed0468b049c4b014284dceebb4a93c034a38a9c1006c37ba5982358"
+    }
+  ],
+  "validation_best_variant": "bce",
+  "validation_selected_f1": {
+    "bce": 0.7585008687019111,
+    "bce_dice": 0.75660049024194,
+    "focal": 0.7429353837371107
+  },
+  "data_sha256": {
+    "configs\\splits\\test.txt": "5337cb137fb4021a81b318b84f689e8dec267e5a7969caae2bb8acb20d199402",
+    "configs\\splits\\train.txt": "b0c758ab1d91098d7bb0ee5dd1cafa24798ff98627c9a5aa8da120843337dee3",
+    "configs\\splits\\val.txt": "23f148c76efd27bd4028ffe8c849a38505cc9c7e7cbd045f25c3cf56a2d0d84d",
+    "configs\\normalization_stats.json": "928bd59650f6dd1d5a18ea15f08367090e94047e16d1fd111527cc2b7e82e183"
+  },
+  "region_cutoffs_px": [
+    13,
+    88
+  ],
+  "connectivity": 8,
+  "region_iou_thresholds": [
+    0.25,
+    0.5
+  ],
+  "common_threshold": 0.5,
+  "matching": "maximum cardinality, then summed IoU; one-to-one within tile",
+  "evaluation_source_sha256": {
+    "src/metrics.py": "8c45f7b15fa441582e6a37398baaba2eae3123522b5d757ad52c7e71f0597a98",
+    "scripts/evaluate_frozen.py": "81e50c08addf1f73cee4ea7a56e6924277a5ce4a212ec94bb2542a124dc1e8ea",
+    "src/preprocessing.py": "4d05ec7fecb0473048d41a0df8324ebd9a10c325ddc7595d05528fe5e0c6c477",
+    "src/dataset.py": "1e926fc33b52f0813f33a03aad1ff1fb55f7fd283f9a2bcba352781d2cf3eefb",
+    "src/models/unet.py": "6f323eaa919a86ce9c11aae263dca83716ce2dc936c6fcbdab8b41119aab70d0",
+    "src/training.py": "edb6bd190b4f827c9e0d421563b5780fdbb0b133442fb9df02a3cf7ed159126c"
+  }
+}

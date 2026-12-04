@@ -1,0 +1,153 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{graphicx,booktabs,cite,url}
+\title{Size-Aware Evaluation of Imbalance-Aware Loss Functions for Landslide Segmentation Using Multispectral Remote Sensing Data}
+\author{\IEEEauthorblockN{[Author Name]}\IEEEauthorblockA{[Department or School]\\{}[Institution]\\{}[City, Country]}}
+\begin{document}
+\maketitle
+\begin{abstract}
+A controlled 14-channel U-Net comparison on a local Landslide4Sense holdout tested how training loss affects pixel segmentation, matched connected-region recall, and empty-tile false alarms. At threshold 0.50, pooled foreground F1 was 73.98\% for BCE and 74.68\% for BCE + Dice. The corresponding small-region recall was 34.01\% and 35.59\%. Checkpoints and thresholds were selected from validation only. Findings are descriptive for a single seed and a stratified tile holdout.
+\end{abstract}
+\begin{IEEEkeywords}
+Landslide mapping, remote sensing, semantic segmentation, class imbalance, U-Net.
+\end{IEEEkeywords}
+\section{Introduction}
+Sparse landslide foreground occupies a small share of pixels in multispectral imagery. In Landslide4Sense \cite{ref1}, aggregate overlap can improve even when a model continues to miss small labeled regions, since pooled counts give larger regions more influence. The competition report identified small targets and severe foreground imbalance as practical challenges \cite{ref2}. We ask whether loss choice changes overall foreground segmentation, recall by region size, false-positive burden on empty reference tiles, and sensitivity to probability threshold.
+
+\section{Related Work}
+Earlier remote-sensing studies combine optical and terrain data and compare pixel-based and object-based mapping \cite{ref17,ref18,ref19}. The Landslide4Sense benchmark evaluates numerous segmentation architectures \cite{ref1}. Jin et al. report component-size foreground-pixel recovery and compare common and validation-selected thresholds \cite{ref3}. This experiment holds U-Net and the training protocol fixed and measures one-to-one connected-region recovery and empty-tile alarm frequency.
+
+Overlap-based objectives directly couple foreground predictions across pixels \cite{ref6}, \cite{ref15}. Focal loss discounts easy examples \cite{ref5}, while hybrid objectives can combine pixel-wise and region-based gradients \cite{ref8}. Related overlap and error-weighting alternatives include Tversky and Lovász-Softmax \cite{ref7}, \cite{ref20}. Validation guidance emphasizes aligning the metric with the target level, documenting the matching criterion, and handling empty references and small objects explicitly \cite{ref9}, \cite{ref10}, \cite{ref16}. Precision and recall describe the operating trade-off under severe imbalance \cite{ref12}.
+
+\section{Methods}
+\textbf{Data.} The local split contains 2,659 training, 570 validation, and 570 held-out tiles from the 3,799 labeled official training pairs. Stratification uses empty masks and quartiles of positive tile foreground area. The source images are 128 \(\times\) 128, with 12 optical bands, slope (B13), and elevation (B14). Foreground occupies 2.3402\% of training pixels. We standardize each stored index using training means and standard deviations. During training, horizontal and vertical flips are sampled independently at probability 0.5, and a quarter-turn is sampled uniformly from 0°, 90°, 180°, and 270°. Every band and the reference mask receive the same transform.
+
+\textbf{Model and losses.} A U-Net encoder--decoder \cite{ref4} uses channel widths 32, 64, 128, 256, and 512, two convolution--batch-normalization--ReLU layers per block, and a one-channel logit head. All runs use the same seed (42), initial weights, sample order, augmentation policy, batch size (8), and Adam optimizer with learning rate 0.001 \cite{ref13}. Training uses mixed precision with gradient scaling \cite{ref14} in Python 3.14.7 and PyTorch 2.15.0 with CUDA 13.2. The baseline uses unweighted binary cross-entropy. The hybrid averages BCE and soft Dice loss with equal weights. Soft Dice pools probability and target sums across the batch and adds 0.000001 to both numerator and denominator.
+
+Completed runs used 30 epochs on an RTX 4060 Laptop GPU. Binary Focal used foreground \(\alpha\)=0.25 and \(\gamma\)=2 \cite{ref5}.
+
+\textbf{Region definition and operating points.} We label 8-connected components independently within each tile. Training area quartiles define small (\(\leq\)13 px), medium (14--88 px), and large (\(\geq\)89 px) regions. Eligible prediction/reference pairs have region IoU \(\geq\)0.25. The matching maximizes the number of one-to-one pairs and then summed IoU. A secondary analysis uses \(\geq\)0.50. The region recall denominator is the reference count in each area stratum. Empty-tile false alarms are the fraction of tiles with empty references and at least one predicted foreground pixel.
+
+\textbf{Evaluation.} The earliest checkpoint maximizing pooled validation F1 at threshold 0.5 is selected for each run. We sweep validation thresholds 0.05--0.95 at increments of 0.05 and maximize pooled validation F1. Ties favor proximity to 0.5, then the higher threshold. We freeze settings, checkpoints, and thresholds before reporting pooled pixel IoU, F1, precision, recall, false-positive pixels, and region recall at the common and selected thresholds. GPU inference timings use synchronized batch-one model forward passes after warm-up, with input already on the GPU. Tile loading, postprocessing, and transfer are excluded. The experiment scripts store split, normalization, checkpoint, and evaluation-source hashes with the freeze record.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{../results/protocol.png}
+\caption{Controlled training, validation selection, and freeze before the local holdout.}
+\end{figure}
+\section{Results}
+At threshold 0.50, pooled foreground F1 was 73.98\% for BCE and 74.68\% for BCE + Dice. The corresponding small-region recall was 34.01\% and 35.59\%.
+
+At the same operating point, BCE generated 33,805 false-positive pixels and flagged 35 empty tiles. BCE + Dice generated 47,161 false-positive pixels and flagged 34 empty tiles.
+
+Validation-selected thresholds were 0.40 for BCE, 0.50 for BCE + Dice, and 0.35 for Focal. Table I records the resulting held-out operating points and Fig. 2 shows the projection of the threshold sweep onto F1, precision, and empty-tile false alarms.
+
+The validation-selected F1 winner was BCE. This designation was frozen before accessing held-out predictions.
+
+With the validation-selected threshold, BCE achieved 75.20\% held-out F1, versus 73.98\% at 0.50. Small, medium, and large matched-region recalls were 36.04\%, 62.08\%, 81.36\%, respectively. Empty-tile alarms changed from 35 to 43.
+
+With the validation-selected threshold, BCE + Dice achieved 74.68\% held-out F1, versus 74.68\% at 0.50. Small, medium, and large matched-region recalls were 35.59\%, 62.95\%, 81.56\%, respectively. Empty-tile alarms changed from 34 to 34.
+
+With the validation-selected threshold, Focal achieved 74.07\% held-out F1, versus 64.76\% at 0.50. Small, medium, and large matched-region recalls were 30.63\%, 68.09\%, 83.77\%, respectively. Empty-tile alarms changed from 17 to 57.
+
+\begin{table*}[!t]
+\centering
+\caption{Foreground pixel performance and empty-tile alarms on the local held-out split.}
+\resizebox{\textwidth}{!}{\begin{tabular}{lcccccccc}
+\toprule
+Loss & Threshold rule & t & IoU & F1 & Precision & Recall & FP pixels & Empty alarms \\
+\midrule
+BCE & common & 0.50 & 58.70\% & 73.98\% & 81.00\% & 68.07\% & 33,805 & 35/236 (14.83\%) \\
+BCE & validation selected & 0.40 & 60.25\% & 75.20\% & 75.74\% & 74.66\% & 50,636 & 43/236 (18.22\%) \\
+BCE + Dice & common & 0.50 & 59.59\% & 74.68\% & 76.59\% & 72.86\% & 47,161 & 34/236 (14.41\%) \\
+BCE + Dice & validation selected & 0.50 & 59.59\% & 74.68\% & 76.59\% & 72.86\% & 47,161 & 34/236 (14.41\%) \\
+Focal & common & 0.50 & 47.88\% & 64.76\% & 89.58\% & 50.71\% & 12,488 & 17/236 (7.20\%) \\
+Focal & validation selected & 0.35 & 58.81\% & 74.07\% & 71.47\% & 76.86\% & 64,971 & 57/236 (24.15\%) \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+\begin{table*}[!t]
+\centering
+\caption{Matched / reference regions and missed regions, by reference size.}
+\resizebox{\textwidth}{!}{\begin{tabular}{lccccc}
+\toprule
+Loss & Threshold rule & Match IoU & Small & Medium & Large \\
+\midrule
+BCE & common & 0.25 & 151/444 (34.01\%), 293 missed & 447/799 (55.94\%), 352 missed & 387/499 (77.56\%), 112 missed \\
+BCE & common & 0.50 & 95/444 (21.40\%), 349 missed & 308/799 (38.55\%), 491 missed & 290/499 (58.12\%), 209 missed \\
+BCE & validation selected & 0.25 & 160/444 (36.04\%), 284 missed & 496/799 (62.08\%), 303 missed & 406/499 (81.36\%), 93 missed \\
+BCE & validation selected & 0.50 & 102/444 (22.97\%), 342 missed & 345/799 (43.18\%), 454 missed & 308/499 (61.72\%), 191 missed \\
+BCE + Dice & common & 0.25 & 158/444 (35.59\%), 286 missed & 503/799 (62.95\%), 296 missed & 407/499 (81.56\%), 92 missed \\
+BCE + Dice & common & 0.50 & 92/444 (20.72\%), 352 missed & 345/799 (43.18\%), 454 missed & 306/499 (61.32\%), 193 missed \\
+BCE + Dice & validation selected & 0.25 & 158/444 (35.59\%), 286 missed & 503/799 (62.95\%), 296 missed & 407/499 (81.56\%), 92 missed \\
+BCE + Dice & validation selected & 0.50 & 92/444 (20.72\%), 352 missed & 345/799 (43.18\%), 454 missed & 306/499 (61.32\%), 193 missed \\
+Focal & common & 0.25 & 56/444 (12.61\%), 388 missed & 330/799 (41.30\%), 469 missed & 346/499 (69.34\%), 153 missed \\
+Focal & common & 0.50 & 27/444 (6.08\%), 417 missed & 181/799 (22.65\%), 618 missed & 197/499 (39.48\%), 302 missed \\
+Focal & validation selected & 0.25 & 136/444 (30.63\%), 308 missed & 544/799 (68.09\%), 255 missed & 418/499 (83.77\%), 81 missed \\
+Focal & validation selected & 0.50 & 76/444 (17.12\%), 368 missed & 362/799 (45.31\%), 437 missed & 310/499 (62.12\%), 189 missed \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+\begin{table*}[!t]
+\centering
+\caption{Training wall time and warm GPU forward latency.}
+\resizebox{\textwidth}{!}{\begin{tabular}{lcccc}
+\toprule
+Loss & Selected epoch & Trainable parameters & Training time (min) & GPU ms/tile \\
+\midrule
+BCE & 30 & 7,769,153 & 12.80 & 27.645 \\
+BCE + Dice & 27 & 7,769,153 & 14.82 & 31.736 \\
+Focal & 21 & 7,769,153 & 9.53 & 9.430 \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=.88\textwidth]{../results/validation_thresholds.png}
+\caption{Validation operating curves. Dotted lines mark selected thresholds.}
+\end{figure*}
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{../results/size_recall.png}
+\caption{Matched-region recall by size at the common threshold and region IoU \(\geq\)0.25.}
+\end{figure}
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=.82\textwidth,height=.53\textheight,keepaspectratio]{../results/qualitative.png}
+\caption{Error maps on a fixed empty tile and reference foreground fractions near 1\%, 5\%, and 20\%. Diagnostic rows show maximum pooled empty-tile false positives and foreground false negatives when distinct. White denotes true positive, red false positive, and blue false negative.}
+\end{figure*}
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=.88\textwidth]{../results/training_diagnostics.png}
+\caption{Per-epoch validation F1 and training loss.}
+\end{figure*}
+\section{Discussion}
+\textbf{Size and false alarms.} At the common threshold, BCE + Dice changed small-region recall relative to BCE by +1.58 percentage points at matching IoU 0.25 and -0.68 points at matching IoU 0.50. The sign reversal shows that the small-region comparison depends on required spatial overlap. BCE + Dice produced +13,356 false-positive pixels while the number of empty tiles flagged changed by -1. False-positive pixel burden and empty-tile alarm frequency capture distinct behaviors. Focal gained 9.31 F1 points when using its validation threshold, and the number of flagged empty tiles rose from 17 to 57. The threshold choice therefore materially changed the apparent trade-off.
+
+Spatial provenance was unavailable in the four inspected HDF5 files. A stratified tile holdout cannot establish geographic independence or transfer to unseen events \cite{ref11}. Nearby or overlapping imagery can remain after exact duplicate hashing. Single-seed results describe the fitted models and provide no estimate of training-seed variability. Reruns on different systems may vary under mixed precision. Training wall times include data loading, epoch validation, and checkpoint writes, so they also reflect host and storage behavior. All three variants share one inference graph. The measured latency differences include runtime variability and cannot establish an inference speed effect from training loss. Tile edges can cut physical events and nearby label patches can merge. The region analysis therefore measures recovery of labeled connected regions. Checkpoint selection at 0.5 favors epochs whose score distributions work well at that operating point. The subsequent threshold sweep isolates threshold effects for the selected checkpoints. Likewise, false positives are measured against the provided reference and may include unannotated landslides.
+
+\section{Conclusion}
+At the common threshold, replacing BCE with BCE + Dice changed pooled F1 by +0.70 percentage points and small-region recall by +1.58 points. These are descriptive differences for one training seed and one local holdout. Reporting empty-tile alarms and matched regions alongside pixel F1 makes the operating trade-offs visible.
+
+\begin{thebibliography}{99}
+\bibitem{ref1} O. Ghorbanzadeh et al., ”Landslide4Sense: Reference Benchmark Data and Deep Learning Models for Landslide Detection,” 2022. [Online]. Available: \url{https://arxiv.org/abs/2206.00515}
+\bibitem{ref2} O. Ghorbanzadeh et al., ”The Outcome of the 2022 Landslide4Sense Competition: Advanced Landslide Detection from Multi-Source Satellite Imagery,” 2022. [Online]. Available: \url{https://arxiv.org/abs/2209.02556}
+\bibitem{ref17} O. Ghorbanzadeh et al., ”Evaluation of Different Machine Learning Methods and Deep-Learning Convolutional Neural Networks for Landslide Detection,” 2019. [Online]. Available: \url{https://www.mdpi.com/2072-4292/11/2/196}
+\bibitem{ref18} O. Ghorbanzadeh et al., ”Landslide detection using deep learning and object-based image analysis,” 2022. [Online]. Available: \url{https://link.springer.com/article/10.1007/s10346-021-01843-x}
+\bibitem{ref19} S. R. Meena et al., ”Rapid mapping of landslides in the Western Ghats (India) triggered by 2018 extreme monsoon rainfall using a deep learning approach,” 2021. [Online]. Available: \url{https://doi.org/10.1007/s10346-020-01602-4}
+\bibitem{ref3} Q. Jin et al., ”A data centric study of feature augmentation and heterogeneous ensembling for landslide segmentation,” 2026. [Online]. Available: \url{https://link.springer.com/article/10.1007/s10791-026-10895-3}
+\bibitem{ref6} C. H. Sudre et al., ”Generalised Dice overlap as a deep learning loss function for highly unbalanced segmentations,” 2017. [Online]. Available: \url{https://arxiv.org/abs/1707.03237}
+\bibitem{ref15} F. Milletari, N. Navab, and S.-A. Ahmadi, ”V-Net: Fully Convolutional Neural Networks for Volumetric Medical Image Segmentation,” 2016. [Online]. Available: \url{https://arxiv.org/abs/1606.04797}
+\bibitem{ref5} T.-Y. Lin et al., ”Focal Loss for Dense Object Detection,” 2017. [Online]. Available: \url{https://arxiv.org/abs/1708.02002}
+\bibitem{ref8} M. Yeung et al., ”Unified Focal loss: Generalising Dice and cross entropy-based losses to handle class imbalanced medical image segmentation,” 2022. [Online]. Available: \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC8785124/}
+\bibitem{ref7} S. S. M. Salehi, D. Erdogmus, and A. Gholipour, ”Tversky loss function for image segmentation using 3D fully convolutional deep networks,” 2017. [Online]. Available: \url{https://arxiv.org/abs/1706.05721}
+\bibitem{ref20} M. Berman, A. R. Triki, and M. B. Blaschko, ”The Lovász-Softmax loss: A tractable surrogate for the optimization of the intersection-over-union measure in neural networks,” 2018. [Online]. Available: \url{https://arxiv.org/abs/1705.08790}
+\bibitem{ref9} L. Maier-Hein et al., ”Metrics Reloaded: Recommendations for image analysis validation,” 2024. [Online]. Available: \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC11182665/}
+\bibitem{ref10} A. Reinke et al., ”Understanding metric-related pitfalls in image analysis validation,” 2024. [Online]. Available: \url{https://pmc.ncbi.nlm.nih.gov/articles/PMC11181963/}
+\bibitem{ref16} A. Kirillov et al., ”Panoptic Segmentation,” 2019. [Online]. Available: \url{https://arxiv.org/abs/1801.00868}
+\bibitem{ref12} T. Saito and M. Rehmsmeier, ”The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets,” 2015. [Online]. Available: \url{https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0118432}
+\bibitem{ref4} O. Ronneberger, P. Fischer, and T. Brox, ”U-Net: Convolutional Networks for Biomedical Image Segmentation,” 2015. [Online]. Available: \url{https://arxiv.org/abs/1505.04597}
+\bibitem{ref13} D. P. Kingma and J. Ba, ”Adam: A Method for Stochastic Optimization,” 2015. [Online]. Available: \url{https://arxiv.org/abs/1412.6980}
+\bibitem{ref14} P. Micikevicius et al., ”Mixed Precision Training,” 2018. [Online]. Available: \url{https://arxiv.org/abs/1710.03740}
+\bibitem{ref11} D. R. Roberts et al., ”Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure,” 2017. [Online]. Available: \url{https://doi.org/10.1111/ecog.02881}
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,24 @@
+{
+  "epochs": 30,
+  "workers": 2,
+  "batch_size": 8,
+  "seed": 42,
+  "lr": 0.001,
+  "optimizer": "Adam",
+  "amp": "float16",
+  "torch": "2.15.0+cu132",
+  "cuda": "13.2",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "control": "shared architecture and initial state",
+  "losses": {
+    "bce": "unweighted",
+    "bce_dice": "0.5 BCE + 0.5 soft Dice, eps 1e-6",
+    "focal": "foreground alpha 0.25, gamma 2"
+  },
+  "data_sha256": {
+    "configs\\splits\\test.txt": "5337cb137fb4021a81b318b84f689e8dec267e5a7969caae2bb8acb20d199402",
+    "configs\\splits\\train.txt": "b0c758ab1d91098d7bb0ee5dd1cafa24798ff98627c9a5aa8da120843337dee3",
+    "configs\\splits\\val.txt": "23f148c76efd27bd4028ffe8c849a38505cc9c7e7cbd045f25c3cf56a2d0d84d",
+    "configs\\normalization_stats.json": "928bd59650f6dd1d5a18ea15f08367090e94047e16d1fd111527cc2b7e82e183"
+  }
+}

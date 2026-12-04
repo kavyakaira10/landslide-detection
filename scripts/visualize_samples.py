@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 
 # Dynamic project root path resolution
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA_DIR = os.path.join(PROJECT_ROOT, "Data")
+DATA_DIR = os.path.join(PROJECT_ROOT, "data")
 OUTPUT_DIR = os.path.join(PROJECT_ROOT, "visualizations")
 
 def normalize_display(bands):
@@ -76,9 +76,9 @@ def generate_visualization(sample, save_dir):
     cir = img_data[:, :, [7, 3, 2]]
     cir_scaled = normalize_display(cir)
     
-    # Terrain: DEM (ch 12) & Slope (ch 13)
-    dem = img_data[:, :, 12]
-    slope = img_data[:, :, 13]
+    # Terrain: DEM (ch 13) & Slope (ch 12)
+    dem = img_data[:, :, 13]
+    slope = img_data[:, :, 12]
     
     # 3. Create 6-panel Figure
     fig, axes = plt.subplots(1, 6, figsize=(24, 4.5))

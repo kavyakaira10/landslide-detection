@@ -1,0 +1,14 @@
+[
+  {
+    "workers": 0,
+    "step_seconds": 0.10499593999998978,
+    "validation_seconds": 11.027953800001342,
+    "epoch_seconds": 45.99160181999794
+  },
+  {
+    "workers": 2,
+    "step_seconds": 0.03382450699999026,
+    "validation_seconds": 5.0788009999996575,
+    "epoch_seconds": 16.342361830996417
+  }
+]

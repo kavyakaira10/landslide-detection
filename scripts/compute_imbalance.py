@@ -5,7 +5,7 @@ import numpy as np
 
 # Dynamic path resolution to ensure it works from any directory
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MASK_DIR = os.path.join(PROJECT_ROOT, "Data", "TrainData", "mask")
+MASK_DIR = os.path.join(PROJECT_ROOT, "data", "TrainData", "mask")
 
 mask_files = sorted(glob.glob(os.path.join(MASK_DIR, "*.h5")))
 print(f"Found {len(mask_files)} mask files. Counting pixels across the dataset...")

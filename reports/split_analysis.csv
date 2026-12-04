@@ -1,0 +1,4 @@
+split,total_tiles,positive_tiles,positive_tile_pct,empty_tiles,empty_tile_pct,total_pixels,background_pixels,landslide_pixels,landslide_pct,imbalance_ratio,component_count,comp_min_px,comp_p25_px,comp_median_px,comp_mean_px,comp_p75_px,comp_p90_px,comp_max_px,small_components,medium_components,large_components
+train,2659,1562,58.74,1097,41.26,43565056,42545534,1019522,2.3402,41.73,9499,1,13.0,35.0,107.33,88.0,233.0,7675,2488,4640,2371
+val,570,335,58.77,235,41.23,9338880,9127363,211517,2.2649,43.15,2232,1,10.0,29.0,94.77,79.0,210.8,6997,676,1053,503
+test,570,334,58.6,236,41.4,9338880,9127129,211751,2.2674,43.1,1742,1,13.0,37.0,121.56,102.0,291.7,6435,444,799,499

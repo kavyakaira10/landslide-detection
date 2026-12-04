@@ -8,7 +8,7 @@ import pandas as pd
 from sklearn.model_selection import train_test_split
 
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MASK_DIR = os.path.join(PROJECT_ROOT, "Data", "TrainData", "mask")
+MASK_DIR = os.path.join(PROJECT_ROOT, "data", "TrainData", "mask")
 SPLITS_DIR = os.path.join(PROJECT_ROOT, "configs", "splits")
 RANDOM_SEED = 42
 

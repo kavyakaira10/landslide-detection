@@ -44,5 +44,5 @@
     }
   },
   "geographic_independence_status": "unavailable",
-  "geographic_limitation_note": "Task 10 audit confirmed HDF5 files contain no CRS, coordinates, bounds, or region IDs. Therefore, splits are stratified random rather than geographically grouped, and spatial autocorrelation between nearby tiles cannot be ruled out."
+  "geographic_limitation_note": "No geolocation attributes were found in four inspected HDF5 samples. Stratified random splits cannot establish geographic independence."
 }

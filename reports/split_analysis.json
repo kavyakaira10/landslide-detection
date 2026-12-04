@@ -1,0 +1,91 @@
+{
+  "region_size_definition": {
+    "basis": "Training component-area quartiles, rounded down to whole pixels",
+    "connectivity": 8,
+    "small_max_px": 13,
+    "medium_max_px": 88
+  },
+  "splits": {
+    "train": {
+      "split": "train",
+      "total_tiles": 2659,
+      "positive_tiles": 1562,
+      "positive_tile_pct": 58.74,
+      "empty_tiles": 1097,
+      "empty_tile_pct": 41.26,
+      "total_pixels": 43565056,
+      "background_pixels": 42545534,
+      "background_pct": 97.6598,
+      "landslide_pixels": 1019522,
+      "landslide_pct": 2.3402,
+      "imbalance_ratio": 41.73,
+      "connected_components": {
+        "component_count": 9499,
+        "min_px": 1,
+        "p25_px": 13.0,
+        "median_px": 35.0,
+        "mean_px": 107.32940309506264,
+        "p75_px": 88.0,
+        "p90_px": 233.0,
+        "max_px": 7675,
+        "small_components": 2488,
+        "medium_components": 4640,
+        "large_components": 2371
+      }
+    },
+    "val": {
+      "split": "val",
+      "total_tiles": 570,
+      "positive_tiles": 335,
+      "positive_tile_pct": 58.77,
+      "empty_tiles": 235,
+      "empty_tile_pct": 41.23,
+      "total_pixels": 9338880,
+      "background_pixels": 9127363,
+      "background_pct": 97.7351,
+      "landslide_pixels": 211517,
+      "landslide_pct": 2.2649,
+      "imbalance_ratio": 43.15,
+      "connected_components": {
+        "component_count": 2232,
+        "min_px": 1,
+        "p25_px": 10.0,
+        "median_px": 29.0,
+        "mean_px": 94.76568100358423,
+        "p75_px": 79.0,
+        "p90_px": 210.80000000000018,
+        "max_px": 6997,
+        "small_components": 676,
+        "medium_components": 1053,
+        "large_components": 503
+      }
+    },
+    "test": {
+      "split": "test",
+      "total_tiles": 570,
+      "positive_tiles": 334,
+      "positive_tile_pct": 58.6,
+      "empty_tiles": 236,
+      "empty_tile_pct": 41.4,
+      "total_pixels": 9338880,
+      "background_pixels": 9127129,
+      "background_pct": 97.7326,
+      "landslide_pixels": 211751,
+      "landslide_pct": 2.2674,
+      "imbalance_ratio": 43.1,
+      "connected_components": {
+        "component_count": 1742,
+        "min_px": 1,
+        "p25_px": 13.0,
+        "median_px": 37.0,
+        "mean_px": 121.55625717566016,
+        "p75_px": 102.0,
+        "p90_px": 291.7000000000003,
+        "max_px": 6435,
+        "small_components": 444,
+        "medium_components": 799,
+        "large_components": 499
+      }
+    }
+  }
+}
